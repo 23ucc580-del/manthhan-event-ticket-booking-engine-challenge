@@ -1,0 +1,22 @@
+[project]
+name = "backend-hiring-challenge"
+version = "0.1.0"
+description = "Event ticket booking engine - hiring challenge"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+markers = [
+    "basic: basic correctness (weight 1)",
+    "validation: input validation (weight 2)",
+    "business: business logic (weight 3)",
+    "state: state management (weight 4)",
+    "concurrency: concurrency (weight 5)",
+    "performance: performance (weight 5)",
+]
