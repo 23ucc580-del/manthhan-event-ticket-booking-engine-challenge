@@ -8,6 +8,7 @@ from src.models.seat import SeatStatus
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_reserve_seat_basic(reservation_service, published_event):
     seat_id = published_event.seat_ids[0]
     reservation = reservation_service.reserve_seat(published_event.id, seat_id, "user-1")
@@ -83,6 +84,7 @@ def test_expire_reservations_releases_seat(reservation_service, published_event)
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_expire_reservations_only_touches_expired(reservation_service, published_event):
     seat_id = published_event.seat_ids[0]
     reservation = reservation_service.reserve_seat(

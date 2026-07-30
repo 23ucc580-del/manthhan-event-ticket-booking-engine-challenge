@@ -8,6 +8,7 @@ from src.models.seat import SeatStatus
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_create_booking_basic(reservation_service, booking_service, published_event):
     seat_id = published_event.seat_ids[0]
     reservation = reservation_service.reserve_seat(published_event.id, seat_id, "user-1")
@@ -17,6 +18,7 @@ def test_create_booking_basic(reservation_service, booking_service, published_ev
 
 
 @pytest.mark.state
+@pytest.mark.baseline
 def test_create_booking_moves_seat_to_booked(reservation_service, booking_service, published_event):
     seat_id = published_event.seat_ids[0]
     reservation = reservation_service.reserve_seat(published_event.id, seat_id, "user-1")

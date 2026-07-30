@@ -53,8 +53,11 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
     failed = terminalreporter.stats.get("failed", []) + terminalreporter.stats.get("error", [])
 
     def weight_of(report):
+        keywords = getattr(report, "keywords", {})
+        if "baseline" in keywords:
+            return 0
         for marker, weight in WEIGHTS.items():
-            if marker in report.keywords:
+            if marker in keywords:
                 return weight
         return 0
 

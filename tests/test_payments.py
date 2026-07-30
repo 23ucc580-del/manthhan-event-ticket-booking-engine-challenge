@@ -5,6 +5,7 @@ from src.models.booking import Booking, BookingStatus
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_process_payment_confirms_booking(store, payment_service):
     booking = Booking("res-1", "seat-1", "evt-1", "user-1", 100.0)
     store.add_booking(booking)

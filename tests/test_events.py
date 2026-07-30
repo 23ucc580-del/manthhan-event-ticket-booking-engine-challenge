@@ -5,6 +5,7 @@ from src.models.event import EventStatus
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_create_event_basic(event_service):
     event = event_service.create_event("Concert", 3, 50.0)
     assert event.status == EventStatus.DRAFT
@@ -31,6 +32,7 @@ def test_create_event_rejects_negative_price(event_service):
 
 
 @pytest.mark.state
+@pytest.mark.baseline
 def test_publish_event_transitions_draft_to_published(event_service):
     event = event_service.create_event("Concert", 3, 50.0)
     event_service.publish_event(event.id)
@@ -78,6 +80,7 @@ def test_get_event_not_found_raises(event_service):
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_list_events_sorted_by_created_at(event_service):
     e1 = event_service.create_event("First", 1, 10.0)
     e2 = event_service.create_event("Second", 1, 10.0)
@@ -89,6 +92,7 @@ def test_list_events_sorted_by_created_at(event_service):
 
 
 @pytest.mark.basic
+@pytest.mark.baseline
 def test_list_events_filters_by_status(event_service):
     e1 = event_service.create_event("First", 1, 10.0)
     e2 = event_service.create_event("Second", 1, 10.0)

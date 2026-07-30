@@ -9,7 +9,7 @@ dependencies = []
 package = false
 
 [dependency-groups]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "pytest-json-report>=1.5"]
 
 [tool.pytest.ini_options]
 markers = [
@@ -19,4 +19,13 @@ markers = [
     "state: state management (weight 4)",
     "concurrency: concurrency (weight 5)",
     "performance: performance (weight 5)",
+    "baseline: already passes on the unmodified starter, worth 0 points",
+]
+
+[tool.coverage.run]
+branch = true
+omit = [
+    # background thread loop; correctness is covered indirectly via
+    # expire_reservations(), not by exercising the loop/sleep itself
+    "src/workers/reservation_expiry_worker.py",
 ]
