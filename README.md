@@ -1,4 +1,4 @@
-# Event Ticket Booking Engine
+# Event Ticket Booking Engine Challenge
 
 ## Problem Statement
 
