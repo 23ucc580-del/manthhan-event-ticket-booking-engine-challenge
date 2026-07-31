@@ -27,4 +27,5 @@ class PaymentService:
         if booking.status != BookingStatus.CONFIRMED:
             raise InvalidStateError("invalid booking status")
         booking.status = BookingStatus.CANCELLED
+        booking.refunded = True
         return True
