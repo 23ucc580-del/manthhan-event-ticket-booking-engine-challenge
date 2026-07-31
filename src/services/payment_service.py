@@ -1,4 +1,5 @@
-from ..exceptions import PaymentError
+from ..exceptions import InvalidStateError
+from ..exceptions import PaymentError, NotFoundError
 from ..models.booking import BookingStatus
 
 
@@ -8,6 +9,10 @@ class PaymentService:
 
     def process_payment(self, booking_id, amount, method=None):
         booking = self.store.get_booking(booking_id)
+        if not booking:
+            raise NotFoundError("invalid booking id")
+        if booking.amount != amount:
+            raise PaymentError("invalid amount")
         if method is not None:
             result = method.pay(amount)
             if not result.success:
@@ -17,5 +22,9 @@ class PaymentService:
 
     def refund(self, booking_id):
         booking = self.store.get_booking(booking_id)
+        if not booking:
+            raise NotFoundError("invalid booking id")
+        if booking.status != BookingStatus.CONFIRMED:
+            raise InvalidStateError("invalid booking status")
         booking.status = BookingStatus.CANCELLED
         return True
