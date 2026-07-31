@@ -29,6 +29,10 @@ class ReservationService:
 
     def cancel_reservation(self, reservation_id):
         reservation = self.store.get_reservation(reservation_id)
+        if not reservation:
+            raise NotFoundError("reservation not found")
+        if reservation.status != ReservationStatus.ACTIVE:
+            raise InvalidStateError("reservation already active")
         reservation.status = ReservationStatus.CANCELLED
 
         return reservation
@@ -43,4 +47,6 @@ class ReservationService:
         return expired
 
     def get_reservation(self, reservation_id):
-        return self.store.get_reservation(reservation_id)
+        reservation = self.store.get_reservation(reservation_id)
+        if not reservation:
+            raise NotFoundError("reservation not found")
