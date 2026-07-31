@@ -17,10 +17,7 @@ class DataStore:
         self.seats[seat.id] = seat
 
     def get_seat(self, seat_id):
-        for s in self.seats.values():
-            if s.id == seat_id:
-                return s
-        return None
+        return self.seats.get(seat_id)
 
     def seats_for_event(self, event_id):
         result = []

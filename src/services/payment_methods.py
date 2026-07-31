@@ -68,10 +68,21 @@ class UPIPayment(PaymentMethod):
         self.vpa = vpa
 
     def pay(self, amount: float) -> PaymentResult:
-        raise NotImplementedError("implement UPIPayment.pay")
+        self._is_valid_vpa()
+        if amount <= 0:
+            raise PaymentError("amount must be positive")
+        return PaymentResult(success=True, transaction_id=f"vpa_{int(time.time())}")
 
     def refund(self, transaction_id: str) -> bool:
-        raise NotImplementedError("implement UPIPayment.refund")
+        if not transaction_id:
+            raise PaymentError("invalid transaction id")
+        return True
+
+
+    def _is_valid_vpa(self):
+        splitted_vpa = self.vpa.strip().split("@")
+        if len(splitted_vpa) != 2:
+            raise PaymentError("invalid vpa")
 
 
 class NetBankingPayment(PaymentMethod):
@@ -95,7 +106,13 @@ class NetBankingPayment(PaymentMethod):
         self.bank_code = bank_code
 
     def pay(self, amount: float) -> PaymentResult:
-        raise NotImplementedError("implement NetBankingPayment.pay")
+        if self.bank_code not in self.KNOWN_BANKS:
+            raise PaymentError("invalid bank_code")
+        if amount <= 0:
+            raise PaymentError("amount must be positive")
+        return PaymentResult(success=True, transaction_id=f"bank_code_{int(time.time())}")
 
     def refund(self, transaction_id: str) -> bool:
-        raise NotImplementedError("implement NetBankingPayment.refund")
+        if not transaction_id:
+            raise PaymentError("invalid transaction id")
+        return True
