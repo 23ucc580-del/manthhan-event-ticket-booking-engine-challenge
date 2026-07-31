@@ -1,5 +1,7 @@
 import time
 
+from ..models.event import EventStatus
+from ..exceptions import NotFoundError, InvalidStateError
 from ..models.reservation import Reservation, ReservationStatus
 from ..models.seat import SeatStatus
 
@@ -11,6 +13,15 @@ class ReservationService:
 
     def reserve_seat(self, event_id, seat_id, user_id, ttl_seconds=300):
         seat = self.store.get_seat(seat_id)
+        if not seat:
+            raise NotFoundError("seat not found")
+        if seat.status == SeatStatus.RESERVED or seat.status == SeatStatus.BOOKED:
+            raise InvalidStateError("seat already reserved")
+        event = self.event_service.get_event(event_id)
+        if not event:
+            raise NotFoundError("event not found")
+        if event.status != EventStatus.PUBLISHED:
+            raise InvalidStateError("event not published")
         reservation = Reservation(seat_id, event_id, user_id, ttl_seconds)
         seat.status = SeatStatus.RESERVED
         self.store.add_reservation(reservation)
@@ -19,6 +30,7 @@ class ReservationService:
     def cancel_reservation(self, reservation_id):
         reservation = self.store.get_reservation(reservation_id)
         reservation.status = ReservationStatus.CANCELLED
+
         return reservation
 
     def expire_reservations(self):
