@@ -34,6 +34,9 @@ class ReservationService:
         if reservation.status != ReservationStatus.ACTIVE:
             raise InvalidStateError("reservation already active")
         reservation.status = ReservationStatus.CANCELLED
+        seat = self.store.get_seat(reservation.seat_id)
+        seat.status = SeatStatus.AVAILABLE
+        self.store.add_seat(seat)
 
         return reservation
 
