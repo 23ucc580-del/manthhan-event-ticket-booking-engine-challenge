@@ -1,6 +1,6 @@
 # Event Ticket Booking Engine Challenge
 
-## Problem Statement:
+## Problem Statement
 
 This module manages seat reservations and bookings for an event ticketing platform.
 
