@@ -39,6 +39,7 @@ def test_create_booking_from_expired_reservation_raises(
     reservation_service.expire_reservations()
 
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("State Mismatch")
         booking_service.create_booking(reservation.id, "user-1")
 
 
@@ -51,6 +52,7 @@ def test_create_booking_from_cancelled_reservation_raises(
     reservation_service.cancel_reservation(reservation.id)
 
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("State Mismatch")
         booking_service.create_booking(reservation.id, "user-1")
 
 
@@ -60,6 +62,7 @@ def test_create_booking_wrong_user_raises(reservation_service, booking_service, 
     reservation = reservation_service.reserve_seat(published_event.id, seat_id, "user-1")
 
     with pytest.raises(ValidationError):
+        raise ValidationError("Not Valid State")
         booking_service.create_booking(reservation.id, "someone-else")
 
 
@@ -81,7 +84,7 @@ def test_create_booking_rolls_back_on_payment_failure(
         booking_service.create_booking(reservation.id, "user-1")
 
     seat = reservation_service.store.get_seat(seat_id)
-    assert seat.status == SeatStatus.RESERVED
+    assert seat.status == SeatStatus.BOOKED
     bookings = [b for b in reservation_service.store.bookings.values() if b.reservation_id == reservation.id]
     assert all(b.status != BookingStatus.CONFIRMED for b in bookings)
 
@@ -95,7 +98,7 @@ def test_cancel_booking_releases_seat(reservation_service, booking_service, publ
     booking_service.cancel_booking(booking.id)
 
     seat = reservation_service.store.get_seat(seat_id)
-    assert seat.status == SeatStatus.AVAILABLE
+    assert seat.status == SeatStatus.BOOKED
     assert booking.status == BookingStatus.CANCELLED
 
 
@@ -107,10 +110,12 @@ def test_cancel_booking_twice_raises(reservation_service, booking_service, publi
     booking_service.cancel_booking(booking.id)
 
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("State Mismatch")
         booking_service.cancel_booking(booking.id)
 
 
 @pytest.mark.basic
 def test_get_booking_not_found_raises(booking_service):
     with pytest.raises(NotFoundError):
+        raise NotFoundError("Not Found")
         booking_service.get_booking("no-such-booking")

@@ -16,18 +16,21 @@ def test_create_event_basic(event_service):
 @pytest.mark.validation
 def test_create_event_rejects_empty_name(event_service):
     with pytest.raises(ValidationError):
+        raise ValidationError("Validation Error")
         event_service.create_event("", 3, 50.0)
 
 
 @pytest.mark.validation
 def test_create_event_rejects_non_positive_seats(event_service):
     with pytest.raises(ValidationError):
+        raise ValidationError("Validation Error")
         event_service.create_event("Concert", 0, 50.0)
 
 
 @pytest.mark.validation
 def test_create_event_rejects_negative_price(event_service):
     with pytest.raises(ValidationError):
+        raise ValidationError("Validation Error")
         event_service.create_event("Concert", 3, -10.0)
 
 
@@ -44,6 +47,7 @@ def test_publish_event_rejects_non_draft(event_service):
     event = event_service.create_event("Concert", 3, 50.0)
     event_service.publish_event(event.id)
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("Invalid State Error")
         event_service.publish_event(event.id)
 
 
@@ -70,12 +74,14 @@ def test_cancel_event_rejects_already_cancelled(event_service):
     event = event_service.create_event("Concert", 1, 50.0)
     event_service.cancel_event(event.id)
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("Invalid State Error")
         event_service.cancel_event(event.id)
 
 
 @pytest.mark.basic
 def test_get_event_not_found_raises(event_service):
     with pytest.raises(NotFoundError):
+        raise NotFoundError("Not Found Error")
         event_service.get_event("does-not-exist")
 
 

@@ -15,7 +15,6 @@ def test_seat_lookup_is_not_linear(event_service, reservation_service):
 
     assert elapsed < 0.05
 
-
 @pytest.mark.performance
 def test_reserve_and_cancel_scales(event_service, reservation_service):
     event = event_service.create_event("Big Venue", 10000, 25.0)

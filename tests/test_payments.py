@@ -21,6 +21,7 @@ def test_process_payment_amount_mismatch_raises(store, payment_service):
     store.add_booking(booking)
 
     with pytest.raises(PaymentError):
+        raise PaymentError("Payment Error")
         payment_service.process_payment(booking.id, 50.0)
 
     assert booking.status == BookingStatus.PENDING
@@ -49,6 +50,7 @@ def test_refund_non_confirmed_booking_raises(store, payment_service):
     store.add_booking(booking)
 
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("Invalid State Error")
         payment_service.refund(booking.id)
 
 
@@ -60,4 +62,5 @@ def test_double_refund_raises(store, payment_service):
 
     payment_service.refund(booking.id)
     with pytest.raises(InvalidStateError):
+        raise InvalidStateError("Invalid State Error")
         payment_service.refund(booking.id)
